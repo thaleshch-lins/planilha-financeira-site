@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planilha Financeira e Desafio 21 Dias</title>
+<meta name="claude:search" content="Página de vendas de uma planilha financeira para Excel e Google Planilhas que vem com um desafio de 21 dias em PDF. Mostra prints reais da planilha, uma demonstração interativa de Entrou, Saiu e Sobrou, perguntas frequentes e a oferta com garantia de 7 dias. Landing page de infoproduto, estilo página de vendas.">
+<meta name="description" content="Planilha financeira para quem não sabe mexer em Excel, com um desafio de 21 dias que transforma o controle em hábito. Pagamento único.">
+<meta name="theme-color" content="#0A2219">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  PIXEL DO META: cole aqui o código base do seu pixel (Gerenciador de Eventos > Configurar pixel > Instalar código manualmente).
+  O botão de compra já dispara fbq('track','InitiateCheckout') quando o pixel existe.
+  A compra (Purchase) é registrada pela Kiwify: cadastre o mesmo pixel em Produto > Configurações > Pixel.
+-->
+<style>
+:root{color-scheme:light;--vd:#0A2219;--vd2:#123528;--cr:#F4EEE1;--cr2:#FBF8F1;--mt:#6FE6A4;--dr:#E6C274;--vm:#E2614A;--ink:#14231c;--mu:#56675e;--ln:#ddd4c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cr2);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:.2px}
+h1{font-size:clamp(40px,5.6vw,64px);text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,52px);text-transform:uppercase}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(52px,8vw,104px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+.kick{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;color:var(--mu);margin-bottom:10px}
+.lead{font-size:clamp(17px,2vw,19.5px);color:#33443b;max-width:62ch}
+.dark{background:var(--vd);color:var(--cr)}
+.dark .lead,.dark .kick{color:#c7d3cc}
+.cream{background:var(--cr)}
+
+/* faixa do topo */
+.top{background:var(--mt);color:var(--vd);text-align:center;font-weight:600;font-size:14.5px;padding:9px 16px;line-height:1.35}
+.top b{font-weight:800}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 30px;border-radius:14px;background:var(--mt);color:var(--vd);font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 0 #3fae72;transition:transform .12s,box-shadow .12s;text-align:center}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #3fae72}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--dr);outline-offset:3px}
+.btn.big{width:100%;font-size:20px;min-height:64px}
+.micro{font-size:14px;color:var(--mu);margin-top:12px}
+.dark .micro{color:#a9bbb1}
+
+/* hero */
+.hero{background:var(--vd);color:var(--cr);padding:clamp(36px,6vw,72px) max(5vw,18px);overflow:hidden}
+.hero-g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-t{padding-bottom:0}
+.hero h1{color:var(--cr)}
+.hero .lead{color:#cbd6cf;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chips span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--vd2);color:#dfe8e2;border:1px solid #24503f}
+.price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.price{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--mt)}
+.price small{font-size:28px;margin-right:4px}
+.price-note{color:#cbd6cf;font-size:15px;line-height:1.35}
+.devices{position:relative;padding-bottom:18px}
+.laptop{background:#1d2a24;border-radius:16px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid #2f4a3e;position:relative}.laptop::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-18px;height:18px;background:linear-gradient(#3a4a43,#1f2b26);border-radius:0 0 18px 18px}
+.laptop .scr{background:#fff;border-radius:6px;overflow:hidden;aspect-ratio:16/11}
+.laptop .scr img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.phone{position:absolute;left:-26px;bottom:-4px;width:31%;background:#0d0d0d;border-radius:26px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.55);border:1px solid #333}
+.phone img{border-radius:19px}
+.tag-demo{position:absolute;right:12px;top:-30px;font-size:13px;color:#9fb3a8}
+
+/* dores */
+.pain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.xlist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.xlist li{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px 14px 50px;position:relative;font-weight:500}
+.xlist li::before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--vm) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.spread{background:var(--vd);color:var(--cr);border-radius:20px;padding:clamp(24px,4vw,40px)}
+.spread h3{font-size:clamp(30px,4vw,40px);color:var(--cr);text-transform:uppercase}
+.spread p{color:#cbd6cf;margin-top:14px}
+.scatter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 6px}
+.scatter div{background:var(--vd2);border:1px solid #24503f;border-radius:12px;padding:14px 12px;text-align:center}
+.scatter b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;color:var(--dr);line-height:1}
+.scatter span{font-size:14px;color:#cbd6cf}
+.turn{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin-top:22px;color:var(--mt)}
+
+/* por que a planilha para */
+.quit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.curve{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:24px}
+.curve-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.curve-row .bar{height:30px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:14px;color:var(--vd)}
+.curve-cap{font-size:13.5px;color:var(--mu);margin-top:12px}
+
+/* veja por dentro */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--vd);background:transparent;color:var(--vd);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--vd);color:var(--mt)}
+.view{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.shot{background:#fff;border-radius:16px;border:1px solid var(--ln);padding:10px;box-shadow:0 18px 50px rgba(10,34,25,.12)}
+.shot img{border-radius:8px;width:100%}
+.view h3{font-size:clamp(30px,3.6vw,40px);text-transform:uppercase}
+.view p{margin-top:12px;color:#33443b}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.ticks li{padding-left:32px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:21px;height:21px;border-radius:50%;background:var(--mt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%230A2219' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.demo-note{font-size:13.5px;color:var(--mu);margin-top:10px}
+
+/* teste aqui */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start;margin-top:30px}
+.panel{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.panel label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.panel input,.panel select{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 12px;border:1.5px solid #cfc6b2;border-radius:10px;background:#FFF8E6;color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.add{margin-top:12px;width:100%;min-height:48px;border-radius:10px;border:0;background:var(--vd);color:var(--mt);font:700 16px Inter,sans-serif;cursor:pointer}
+.items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;max-height:220px;overflow:auto}
+.items li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;background:var(--cr2);border-radius:8px;font-size:15px}
+.items button{border:0;background:none;color:var(--vm);font:700 14px Inter,sans-serif;cursor:pointer;min-height:36px;padding:0 8px}
+.reset{margin-top:10px;background:none;border:0;color:var(--mu);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{border-radius:14px;padding:14px 12px;color:var(--vd)}
+.card span{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px}
+.card b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.05;margin-top:4px;overflow-wrap:anywhere}
+.c1{background:var(--mt)}.c2{background:var(--vm)}.c3{background:var(--dr)}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:700;font-size:15px}
+.ok{background:#d9f2e3;color:#1e7b4a}.no{background:#fce4e0;color:#b3261e}
+.cats{margin-top:16px;display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.cat .t{height:14px;background:#efe8da;border-radius:7px;overflow:hidden}
+.cat .t i{display:block;height:100%;background:var(--vm);border-radius:7px}
+.cat em{font-style:normal;text-align:right;font-weight:600}
+
+/* desafio */
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.week{background:var(--vd2);border:1px solid #24503f;border-radius:18px;padding:22px}
+.week .wn{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:64px;line-height:.9;color:var(--mt)}
+.week h3{color:var(--cr);text-transform:uppercase;font-size:30px;margin-top:6px}
+.week p{color:#cbd6cf;margin-top:8px;font-size:15.5px}
+.week ol{margin:14px 0 0;padding-left:20px;color:#dfe8e2;font-size:14.5px;display:grid;gap:3px}
+.pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 2px 10px;margin-top:6px}
+.pages figure{flex:0 0 min(250px,64vw);scroll-snap-align:start;margin:0}
+.pages img{border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.pages figcaption{font-size:14px;color:#c7d3cc;margin-top:10px}
+.pnav{display:flex;gap:8px;justify-content:flex-end}
+.pnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #3b6b58;background:transparent;color:var(--cr);font-size:22px;cursor:pointer}
+
+/* objeções */
+.obj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.ob{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px}
+.ob q{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:25px;line-height:1.1;color:var(--vd);quotes:"“" "”"}
+.ob p{margin-top:10px;color:#33443b}
+
+/* comparação */
+.cmp{margin-top:30px;overflow-x:auto}
+.cmp table{width:100%;border-collapse:separate;border-spacing:0;min-width:560px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--ln)}
+.cmp th,.cmp td{padding:14px 12px;text-align:center;border-bottom:1px solid #eee6d6;font-size:15px}
+.cmp th{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:800;color:var(--vd);background:var(--cr)}
+.cmp th:last-child,.cmp td:last-child{background:#e3f8eb}
+.cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600}
+.y,.n,.m{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:middle}
+.y{background:var(--mt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%230A2219' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.n{background:#f3d3cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='%23B3261E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.m{background:#efe8da;color:var(--mu);font-weight:700;line-height:26px;font-size:15px;width:auto;padding:0 10px;border-radius:99px}
+.cmp-note{font-size:13.5px;color:var(--mu);margin-top:10px}
+
+/* oferta */
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.box{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,3.5vw,36px);box-shadow:0 30px 80px rgba(0,0,0,.35);border:3px solid var(--mt)}
+.box h3{font-size:30px;text-transform:uppercase;color:var(--vd)}
+.inc{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:12px}
+.inc li{padding-left:34px;position:relative;font-size:16px}
+.inc li b{display:block}
+.inc li span{color:var(--mu);font-size:14.5px}
+.inc li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--mt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%230A2219' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.box .price{color:var(--vd);font-size:76px}
+.box .price-note{color:var(--mu)}
+.pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pay span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--cr);color:var(--mu)}
+.count{display:flex;gap:8px;margin:22px 0 10px}
+.count div{background:var(--vd2);border:1px solid #24503f;border-radius:12px;padding:10px 6px;text-align:center;flex:1;max-width:96px}
+.count b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:40px;line-height:1;color:var(--dr)}
+.count span{font-size:13px;color:#cbd6cf}
+
+/* garantia */
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center}
+.seal{width:clamp(120px,18vw,170px);aspect-ratio:1;border-radius:50%;background:var(--vd);color:var(--cr);display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid var(--dr);box-shadow:0 0 0 6px var(--vd)}
+.seal b{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:clamp(52px,7vw,72px);line-height:.9;color:var(--mt)}
+.seal span{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px}
+
+/* faq */
+.faq{margin-top:28px;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--ln);border-radius:14px}
+summary{cursor:pointer;list-style:none;padding:16px 52px 16px 18px;font-weight:700;position:relative;min-height:56px;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:500;color:var(--vd)}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 18px;color:#33443b}
+
+/* rodapé */
+footer{background:#061510;color:#9fb3a8;font-size:14px;padding:44px max(5vw,18px) 110px}
+footer .wrap{display:grid;gap:14px}
+footer a{color:#cfe0d6}
+.legal{font-size:13px;line-height:1.55;color:#7f978a;max-width:90ch}
+
+/* barra fixa no celular */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(10,34,25,.97);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .25s;z-index:20;border-top:1px solid #24503f}
+.sticky.on{transform:none}
+.sticky .p{color:var(--cr);font-size:14px;line-height:1.25}
+.sticky .p b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;color:var(--mt)}
+.sticky .btn{min-height:50px;font-size:16px;padding:10px 20px;box-shadow:none;flex:1;max-width:260px}
+
+@media (max-width:900px){
+  .hero-g,.pain,.quit,.view,.try,.offer{grid-template-columns:minmax(0,1fr)}
+  .hero-t{padding-bottom:10px}
+  .devices{margin:18px 0 0 18px}
+  .weeks{grid-template-columns:minmax(0,1fr)}
+  .obj{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero-g{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-t{display:contents}
+  .hero .kick{order:1}.hero h1{order:2}.hero .lead{order:3}.devices{order:4;margin:44px 8px 30px 20px}
+  .hero .chips{order:5;margin-top:0}.hero .price-row{order:6}.hero .btn{order:7}.hero .micro{order:8}
+  .chips span{font-size:13.5px}
+}
+@media (max-width:600px){
+  .scatter{grid-template-columns:minmax(0,1fr)}
+  .guar{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .cat{grid-template-columns:96px minmax(0,1fr) 84px;font-size:13.5px}
+  .phone{left:-14px;width:34%}
+  .cards .card{padding:12px 8px}
+}
+@media (min-width:901px){.sticky{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top" id="topbar"><span id="topmsg">Pagamento único · Acesso imediato no e-mail · Garantia de 7 dias</span></div>
+
+<header class="hero">
+  <div class="hero-g">
+    <div class="hero-t">
+      <div class="kick" style="color:var(--dr)">Planilha financeira + Desafio 21 dias</div>
+      <h1>Fim do mês. Quanto entrou, quanto saiu, quanto sobrou?</h1>
+      <p class="lead">Se você não sabe responder, o problema raramente é o salário. É o dinheiro espalhado. Esta planilha junta tudo num lugar só, e o desafio de 21 dias te diz o que lançar a cada dia até virar hábito.</p>
+      <div class="chips"><span>Feita para quem não sabe Excel</span><span>Excel e Google Planilhas</span><span>Computador e celular</span><span>Sem mensalidade</span></div>
+      <div class="price-row">
+        <div class="price"><small>R$</small><span class="js-price">27</span></div>
+        <div class="price-note">pagamento único<br>planilha + desafio em PDF</div>
+      </div>
+      <a class="btn big js-buy" href="#oferta">Quero organizar meu dinheiro</a>
+      <p class="micro">Garantia de 7 dias. Se não gostar, você pede o dinheiro de volta.</p>
+    </div>
+    <div class="devices" aria-label="A planilha aberta no computador e o desafio no celular">
+      <div class="tag-demo">Valores de demonstração</div>
+      <div class="laptop"><div class="scr"><img src="img/painel.webp" alt="Aba PAINEL da planilha com os cartões Entrou, Saiu e Sobrou e os gastos por categoria" width="815" height="916" fetchpriority="high"></div></div>
+      <div class="phone"><img src="img/pdf-dia1.webp" alt="Página do dia 1 do desafio de 21 dias" width="663" height="937"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="dor">
+  <div class="wrap pain">
+    <div>
+      <div class="kick">Isso parece familiar?</div>
+      <h2>Você trabalha o mês inteiro e o dinheiro some</h2>
+      <ul class="xlist">
+        <li>O salário cai e, antes do dia 20, você já está fazendo conta para chegar ao fim do mês.</li>
+        <li>A fatura do cartão chega maior do que você lembrava de ter gastado.</li>
+        <li>Já pagou multa e juros por esquecer um boleto.</li>
+        <li>Os gastos pequenos (lanche, entrega, Pix rápido) somem da memória, mas não da conta.</li>
+        <li>Você já baixou uma planilha, preencheu por uma semana e largou.</li>
+      </ul>
+    </div>
+    <div class="spread">
+      <h3>O dinheiro não some. Ele fica espalhado.</h3>
+      <p>Cada pedaço do seu mês está num lugar diferente. Aí não tem como fechar a conta.</p>
+      <div class="scatter">
+        <div><b>Recibo</b><span>na bolsa</span></div>
+        <div><b>Boleto</b><span>no e-mail</span></div>
+        <div><b>Pix</b><span>no celular</span></div>
+      </div>
+      <p class="turn">Quando tudo vai para um lugar só, a resposta aparece sozinha: entrou, saiu, sobrou.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="porque">
+  <div class="wrap quit">
+    <div>
+      <div class="kick">Por que a planilha que você já tentou ficou parada</div>
+      <h2>Planilha sozinha não cria hábito</h2>
+      <p class="lead" style="margin-top:16px">A maioria das planilhas é entregue pronta e pronto: você abre, não sabe por onde começar, preenche uns dias e esquece. Faltava alguém dizendo o que fazer hoje. Por isso esta planilha vem com um desafio de 21 dias: uma tarefa curta por dia, de 5 a 20 minutos, que te leva do primeiro lançamento até fechar o mês sozinho.</p>
+    </div>
+    <div class="curve" aria-label="Comparação ilustrativa de quanto tempo cada jeito costuma durar">
+      <div class="kick" style="margin:0 0 6px">O que muda com um passo a passo</div>
+      <div class="curve-row"><span>Semana 1</span><div class="bar" style="width:100%;background:var(--mt)">Enxergar: lançar tudo</div></div>
+      <div class="curve-row"><span>Semana 2</span><div class="bar" style="width:100%;background:var(--mt)">Organizar: conferir e cortar</div></div>
+      <div class="curve-row"><span>Semana 3</span><div class="bar" style="width:100%;background:var(--mt)">Manter: fechar o mês</div></div>
+      <div class="curve-row"><span>Depois</span><div class="bar" style="width:100%;background:var(--dr)">Rotina de 2 minutos por dia</div></div>
+      <p class="curve-cap">Cada semana tem um objetivo. Você não precisa decidir o que fazer: só abrir a tarefa do dia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dentro">
+  <div class="wrap">
+    <div class="kick">Veja por dentro</div>
+    <h2>Como ela é de verdade</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="view" id="view" role="tabpanel" aria-live="polite"></div>
+    <p class="demo-note">Prints reais da planilha, preenchida com valores de demonstração.</p>
+  </div>
+</section>
+
+<section class="band dark" id="teste">
+  <div class="wrap">
+    <div class="kick">Teste aqui</div>
+    <h2>Faça a conta do seu mês agora</h2>
+    <p class="lead" style="margin-top:14px">É assim que a planilha funciona: você lança o que entrou e o que saiu, e ela mostra o que sobrou e para onde o dinheiro foi. Troque os valores de exemplo pelos seus.</p>
+    <div class="try">
+      <form class="panel" id="f" autocomplete="off">
+        <label for="inc">Quanto entrou no mês (R$)</label>
+        <input id="inc" inputmode="decimal" value="3200">
+        <div class="row2">
+          <div><label for="cat">Gasto</label><select id="cat"></select></div>
+          <div><label for="val">Valor (R$)</label><input id="val" inputmode="decimal" placeholder="Ex.: 62,30"></div>
+        </div>
+        <button class="add" type="submit">Lançar gasto</button>
+        <ul class="items" id="items"></ul>
+        <button class="reset" type="button" id="reset">Voltar ao exemplo</button>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div class="cards">
+          <div class="card c1"><span>Entrou</span><b id="o-in"></b></div>
+          <div class="card c2"><span>Saiu</span><b id="o-out"></b></div>
+          <div class="card c3"><span>Sobrou</span><b id="o-left"></b></div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <div class="cats" id="cats"></div>
+        <p class="demo-note">Os valores iniciais são um exemplo. Nada do que você digita aqui é enviado ou salvo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="desafio" style="background:var(--vd2)">
+  <div class="wrap">
+    <div class="kick" style="color:var(--dr)">Incluso: Desafio 21 dias em PDF</div>
+    <h2>Uma tarefa por dia até virar hábito</h2>
+    <p class="lead" style="margin-top:14px">33 páginas para imprimir ou usar na tela. Cada dia diz o que fazer, por que fazer e em qual aba da planilha. A mesma lista está dentro da planilha, com uma barra de progresso que enche a cada dia concluído.</p>
+    <div class="weeks" id="weeks"></div>
+    <div class="pages" id="pages" tabindex="0" aria-label="Páginas do PDF do desafio"></div>
+    <div class="pnav"><button type="button" id="pp" aria-label="Página anterior">‹</button><button type="button" id="pn" aria-label="Próxima página">›</button></div>
+  </div>
+</section>
+
+<section class="band cream" id="duvidas-comuns">
+  <div class="wrap">
+    <div class="kick">Antes de comprar</div>
+    <h2>Já sei o que você está pensando</h2>
+    <div class="obj" id="obj"></div>
+  </div>
+</section>
+
+<section class="band" id="comparar">
+  <div class="wrap narrow">
+    <div class="kick">Planilha, aplicativo ou esta?</div>
+    <h2>O que cada caminho te entrega</h2>
+    <div class="cmp">
+      <table>
+        <thead><tr><th></th><th>Planilha comum</th><th>App de finanças</th><th>Planilha + Desafio</th></tr></thead>
+        <tbody>
+          <tr><td>Pagamento único, sem mensalidade</td><td><i class="y" aria-label="sim"></i></td><td><span class="m">varia</span></td><td><i class="y" aria-label="sim"></i></td></tr>
+          <tr><td>Não precisa conectar sua conta do banco</td><td><i class="y" aria-label="sim"></i></td><td><i class="n" aria-label="não"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
+          <tr><td>Seus dados ficam com você</td><td><i class="y" aria-label="sim"></i></td><td><i class="n" aria-label="não"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
+          <tr><td>Feita para quem não sabe Excel</td><td><span class="m">varia</span></td><td><i class="y" aria-label="sim"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
+          <tr><td>Passo a passo diário para criar o hábito</td><td><i class="n" aria-label="não"></i></td><td><i class="n" aria-label="não"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">Comparação geral entre tipos de ferramenta. Cada app e cada planilha tem suas próprias regras.</p>
+  </div>
+</section>
+
+<section class="band dark" id="oferta">
+  <div class="wrap offer">
+    <div>
+      <div class="kick" style="color:var(--dr)" id="o-kick">Comece 2027 com as contas no lugar</div>
+      <h2>Tudo o que você recebe</h2>
+      <p class="lead" style="margin-top:14px" id="o-lead">O desafio leva 21 dias. Quem começa agora termina perto da virada do ano, já com o hábito de lançar, e abre 2027 sabendo quanto entra, quanto sai e quanto sobra.</p>
+      <div class="count" id="count" aria-label="Contagem para o primeiro dia de 2027"></div>
+      <p class="micro" id="count-note"></p>
+    </div>
+    <div class="box">
+      <h3>Planilha + Desafio 21 dias</h3>
+      <ul class="inc">
+        <li><b>Planilha financeira com 8 abas</b><span>Painel, Lançamentos, Contas fixas, Cartões, Metas, Desafio e Config. Excel e Google Planilhas.</span></li>
+        <li><b>Desafio 21 dias em PDF</b><span>33 páginas, uma tarefa por dia, com espaço para anotar.</span></li>
+        <li><b>Página de fechamento do mês</b><span>Para imprimir todo mês e decidir o que manter.</span></li>
+        <li><b>Guia "Comece aqui" dentro da planilha</b><span>Legenda de cores e passo a passo de 5 minutos.</span></li>
+      </ul>
+      <div class="price-row" style="justify-content:center">
+        <div class="price"><small>R$</small><span class="js-price">27</span></div>
+        <div class="price-note">pagamento único<br>acesso imediato no e-mail</div>
+      </div>
+      <a class="btn big js-buy" href="#oferta" id="buy-main">Quero a planilha + desafio</a>
+      <div class="pay"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>Compra segura pela Kiwify</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="garantia">
+  <div class="wrap narrow guar">
+    <div class="seal"><b>7</b><span>DIAS</span></div>
+    <div>
+      <h2>Garantia de 7 dias</h2>
+      <p class="lead" style="margin-top:12px">Baixe, abra, teste. Se em até 7 dias você achar que não é para você, peça o reembolso pela própria Kiwify e recebe o valor de volta. Sem precisar explicar o motivo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <div class="kick">Dúvidas</div>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq" id="faqlist"></div>
+  </div>
+</section>
+
+<section class="band dark" style="text-align:center">
+  <div class="wrap narrow">
+    <h2>Quanto entrou, quanto saiu e quanto sobrou?</h2>
+    <p class="lead" style="margin:16px auto 28px">Daqui a 21 dias você responde isso sem pensar.</p>
+    <a class="btn big js-buy" href="#oferta" style="max-width:520px">Quero começar o desafio · R$ <span class="js-price">27</span></a>
+    <p class="micro">Pagamento único · Garantia de 7 dias</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#dfe8e2">Planilha Financeira + Desafio 21 Dias</b></div>
+    <div id="contato">Suporte: <span id="sup">e-mail de suporte a definir</span></div>
+    <div><a href="#" id="l-priv">Política de privacidade</a> · <a href="#" id="l-termos">Termos de uso</a></div>
+    <p class="legal" id="cnpj">CNPJ a definir.</p>
+    <p class="legal">Material educativo de organização financeira. Não é recomendação de investimento e não garante resultado financeiro: o que muda depende da situação de cada pessoa. Os valores nas imagens são de demonstração.</p>
+    <p class="legal">Este site não faz parte do Facebook nem da Meta Platforms, Inc., e não é endossado por eles.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><div class="p">Planilha + Desafio<b>R$ <span class="js-price">27</span></b></div><a class="btn js-buy" href="#oferta">Quero agora</a></div>
+
+<script>
+{
+/* ===== CONFIGURAÇÃO: troque só aqui ===== */
+const CFG = {
+  checkout: "",                    // link do checkout da Kiwify, ex.: https://pay.kiwify.com.br/XXXXXXX
+  preco: "27",
+  suporte: "",                     // e-mail de suporte
+  cnpj: "",                        // ex.: Nome Empresarial · CNPJ 00.000.000/0001-00
+  privacidade: "", termos: "",     // links das páginas de política e termos
+  virada: "2027-01-01T00:00:00-03:00" // contagem real para o 1º dia do ano (horário de Brasília). Não reinicia.
+};
+
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* preço, links e rodapé */
+document.querySelectorAll(".js-price").forEach(e => e.textContent = CFG.preco);
+if (CFG.suporte) $("#sup").textContent = CFG.suporte;
+if (CFG.cnpj) $("#cnpj").textContent = CFG.cnpj;
+if (CFG.privacidade) $("#l-priv").href = CFG.privacidade;
+if (CFG.termos) $("#l-termos").href = CFG.termos;
+
+/* botões de compra: levam ao checkout repassando as UTMs do anúncio */
+function checkoutUrl() {
+  if (!CFG.checkout) return "#oferta";
+  const u = new URL(CFG.checkout);
+  new URLSearchParams(location.search).forEach((v, k) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+  return u.toString();
+}
+document.querySelectorAll(".js-buy").forEach(a => {
+  a.href = CFG.checkout ? checkoutUrl() : "#oferta";
+  a.addEventListener("click", () => { if (CFG.checkout && window.fbq) fbq("track", "InitiateCheckout", { value: Number(CFG.preco), currency: "BRL" }); });
+});
+
+/* veja por dentro */
+const abas = [
+  { k: "Painel", img: "painel.webp", w: 815, h: 916, t: "Seu mês num relance", p: "Escolha o mês e o ano. Entrou, Saiu e Sobrou aparecem em destaque, com os gastos por categoria e o resumo do ano inteiro.", l: ["Aviso verde quando o mês fecha no azul, vermelho quando não", "Quanto do que entrou você já gastou", "Lembretes de contas, cartões, metas e desafio"] },
+  { k: "Lançamentos", img: "lancamentos.webp", w: 1400, h: 411, t: "Uma linha para cada gasto", p: "Data, tipo, categoria, descrição, valor e forma de pagamento. Quase tudo se escolhe numa setinha, sem digitar.", l: ["Listas suspensas em tipo, categoria e pagamento", "A planilha descobre o mês sozinha pela data", "Avisa quando o tipo não combina com a categoria"] },
+  { k: "Contas fixas", img: "contas.webp", w: 1400, h: 463, t: "Nada de boleto esquecido", p: "Anote as contas que se repetem todo mês com o dia do vencimento. A situação muda sozinha conforme os dias passam.", l: ["Pago, A vencer, Vence em breve ou Atrasada", "Quantos dias faltam para cada vencimento", "Total pago e quanto ainda falta pagar"] },
+  { k: "Cartões", img: "cartoes.webp", w: 1400, h: 691, t: "Limite e fatura lado a lado", p: "Até 8 cartões com limite, fatura atual e vencimento. Uma barra mostra quanto do limite já foi usado.", l: ["Verde até 49%, amarelo até 79%, vermelho a partir de 80%", "Disponível calculado em cada cartão", "Somatório de todos os limites e faturas"] },
+  { k: "Metas", img: "metas.webp", w: 1400, h: 665, t: "Um destino para o que sobra", p: "Escreva o objetivo, o valor e quanto já guardou. Com uma data, a planilha calcula quanto guardar por mês.", l: ["Barra de progresso em cada meta", "Quanto falta e quanto guardar por mês", "Progresso geral de todas as metas"] },
+  { k: "Desafio", img: "desafio-aba.webp", w: 1400, h: 666, t: "As 21 tarefas dentro da planilha", p: "Faça a tarefa do dia e marque Sim. A linha fica verde, a barra enche e uma mensagem acompanha o seu avanço.", l: ["Cada tarefa diz em qual aba fazer", "Barra de progresso de 21 dias", "Data em que você concluiu cada dia"] },
+];
+let tab = 0;
+function drawTab() {
+  $("#tabs").innerHTML = abas.map((a, i) => `<button type="button" role="tab" id="tab-${i}" aria-selected="${i === tab}">${esc(a.k)}</button>`).join("");
+  const a = abas[tab];
+  $("#view").innerHTML = `<div class="shot"><img src="img/${a.img}" width="${a.w}" height="${a.h}" alt="Aba ${esc(a.k)} da planilha"></div>
+    <div><h3>${esc(a.t)}</h3><p>${esc(a.p)}</p><ul class="ticks">${a.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = Number(b.id.split("-")[1]); drawTab(); $("#tab-" + tab).focus(); });
+$("#tabs").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  tab = (tab + (e.key === "ArrowRight" ? 1 : abas.length - 1)) % abas.length; drawTab(); $("#tab-" + tab).focus();
+});
+drawTab();
+
+/* teste aqui */
+const cats = ["Moradia", "Mercado", "Contas da casa", "Transporte", "Alimentação fora", "Lazer", "Assinaturas", "Saúde", "Outros gastos"];
+$("#cat").innerHTML = cats.map(c => `<option>${esc(c)}</option>`).join("");
+const exemplo = [["Moradia", 1100], ["Mercado", 620], ["Contas da casa", 180], ["Transporte", 210], ["Alimentação fora", 96.5], ["Assinaturas", 55.9]];
+let gastos = exemplo.map(x => x.slice());
+const num = s => { const v = parseFloat(String(s).replace(/\s|R\$/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; };
+function calc() {
+  const ent = num($("#inc").value), sai = gastos.reduce((s, g) => s + g[1], 0), sob = ent - sai;
+  $("#o-in").textContent = brl(ent); $("#o-out").textContent = brl(sai); $("#o-left").textContent = brl(sob);
+  const v = $("#verdict");
+  if (!ent && !sai) { v.className = "verdict"; v.textContent = ""; }
+  else if (sob >= 0) { v.className = "verdict ok"; v.textContent = `Mês no azul: você usou ${ent ? Math.round(sai / ent * 100) : 0}% do que entrou.`; }
+  else { v.className = "verdict no"; v.textContent = "Atenção: saiu mais do que entrou."; }
+  const by = {}; gastos.forEach(g => by[g[0]] = (by[g[0]] || 0) + g[1]);
+  const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+  $("#cats").innerHTML = rows.map(([c, x]) => `<div class="cat"><span>${esc(c)}</span><div class="t"><i style="width:${(x / max * 100).toFixed(1)}%"></i></div><em>${brl(x)}</em></div>`).join("");
+  $("#items").innerHTML = gastos.map((g, i) => `<li><span>${esc(g[0])} · ${brl(g[1])}</span><button type="button" data-i="${i}" aria-label="Apagar ${esc(g[0])}">apagar</button></li>`).join("");
+}
+$("#f").addEventListener("submit", e => { e.preventDefault(); const v = num($("#val").value); if (!v) { $("#val").focus(); return; } gastos.push([$("#cat").value, v]); $("#val").value = ""; calc(); });
+$("#items").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; gastos.splice(Number(b.dataset.i), 1); calc(); });
+$("#inc").addEventListener("input", calc);
+$("#reset").addEventListener("click", () => { gastos = exemplo.map(x => x.slice()); $("#inc").value = "3200"; calc(); });
+calc();
+
+/* semanas e páginas do PDF */
+const semanas = [
+  { n: 1, t: "Enxergar", p: "Registrar o que entra, o que sai e o que vence. Ainda sem mudar nada.", d: ["Quanto entra", "Contas fixas", "Seus cartões", "Os gastos pequenos", "O extrato", "O painel", "Pago ou falta?"] },
+  { n: 2, t: "Organizar", p: "Conferir, cortar o que não faz falta e dar um destino para o que sobra.", d: ["Assinaturas", "Seu horário", "Uma meta", "Um gasto só", "A fatura", "Próximos 7 dias", "Meio do caminho"] },
+  { n: 3, t: "Manter", p: "Planejar antes de gastar, separar para a meta e fechar o mês.", d: ["A lista do mercado", "Dia sem gasto", "Para a meta", "Outros gastos", "Conversa", "Limite", "Fechar o mês"] },
+];
+$("#weeks").innerHTML = semanas.map(s => `<div class="week"><div class="wn">${s.n}</div><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><ol start="${(s.n - 1) * 7 + 1}">${s.d.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`).join("");
+const pags = [["pdf-capa.webp", "Capa"], ["pdf-mapa.webp", "Mapa dos 21 dias para colar na geladeira"], ["pdf-dia1.webp", "Dia 1: tarefa, porquê, passo a passo e espaço para anotar"], ["pdf-dia8.webp", "Dia 8: revisar assinaturas"], ["pdf-fechamento.webp", "Fechamento do mês, para imprimir todo mês"]];
+$("#pages").innerHTML = pags.map(p => `<figure><img src="img/${p[0]}" width="663" height="937" alt="${esc(p[1])}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("");
+const step = d => { const el = $("#pages"); el.scrollBy({ left: d * (el.querySelector("figure").offsetWidth + 14), behavior: "smooth" }); };
+$("#pp").addEventListener("click", () => step(-1)); $("#pn").addEventListener("click", () => step(1));
+$("#pages").addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+/* objeções */
+const obj = [
+  ["Não sei mexer em Excel", "Você só digita nas células amarelas. O resto tem fórmula e se calcula sozinho. Quase tudo se escolhe numa setinha, e a primeira aba explica o passo a passo em 5 minutos."],
+  ["Não tenho tempo", "Lançar um gasto leva segundos. As tarefas do desafio levam de 5 a 20 minutos, e depois dele a rotina é de 2 minutos por dia e 10 por semana."],
+  ["Já tentei planilha e larguei", "É exatamente para isso que existe o desafio: ele te diz o que fazer em cada um dos 21 dias, para você não depender de força de vontade."],
+  ["Prefiro um aplicativo", "Aplicativo resolve para muita gente. A diferença aqui: você paga uma vez, não conecta sua conta do banco e os seus dados ficam no seu computador ou na sua conta Google."],
+];
+$("#obj").innerHTML = obj.map(o => `<div class="ob"><q>${esc(o[0])}</q><p>${esc(o[1])}</p></div>`).join("");
+
+/* perguntas frequentes */
+const faq = [
+  ["Como recebo depois da compra?", "Assim que o pagamento é aprovado, a Kiwify envia o acesso para o seu e-mail. Pix e cartão costumam ser aprovados em minutos; boleto pode levar até 3 dias úteis."],
+  ["Funciona no celular?", "Sim. Pelo app do Google Planilhas ou do Excel você lança os gastos no celular. Para ver o painel completo, a tela do computador é mais confortável."],
+  ["Funciona no Excel e no Google Planilhas?", "Sim, nos dois. No Excel, a partir da versão 2010. Também abre no LibreOffice."],
+  ["É pagamento único?", "Sim. Você paga uma vez e a planilha é sua. Não tem mensalidade."],
+  ["Meus dados ficam onde?", "No seu computador ou na sua conta Google. Nós não temos acesso a nada do que você lança."],
+  ["Minha renda varia todo mês. Funciona?", "Funciona. Você lança cada entrada no dia em que ela cai, e o painel mostra o total do mês e o resumo do ano."],
+  ["Dá para usar a dois?", "Dá. No Google Planilhas, é só compartilhar o arquivo com a outra pessoa e os dois lançam na mesma planilha."],
+  ["Posso mudar as categorias?", "Pode. Na aba CONFIG você troca ou cria categorias, e elas aparecem em todas as listas e no painel."],
+  ["E se eu não gostar?", "Você tem 7 dias de garantia. Peça o reembolso pela Kiwify e recebe o valor de volta."],
+];
+$("#faqlist").innerHTML = faq.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+
+/* contagem real até a virada do ano: não reinicia e some quando a data passa */
+const alvo = new Date(CFG.virada).getTime();
+function tick() {
+  const ms = alvo - Date.now();
+  if (!(ms > 0)) {
+    $("#count").remove(); $("#count-note").remove();
+    $("#o-kick").textContent = "O melhor dia para começar é hoje";
+    $("#o-lead").textContent = "O desafio pode começar em qualquer dia do mês. Em 21 dias você sai do primeiro lançamento até fechar o mês sozinho.";
+    clearInterval(timer); return;
+  }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  $("#count").innerHTML = [[d, d === 1 ? "dia" : "dias"], [h, "horas"], [m, "min"]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  $("#count-note").textContent = "para o primeiro dia de 2027";
+  $("#topmsg").innerHTML = `Faltam <b>${d} ${d === 1 ? "dia" : "dias"}</b> para 2027 · Pagamento único · Garantia de 7 dias`;
+}
+const timer = setInterval(tick, 30000); tick();
+
+/* barra fixa no celular depois que o topo sai da tela */
+const io = new IntersectionObserver(([e]) => $("#sticky").classList.toggle("on", !e.isIntersecting));
+io.observe(document.querySelector(".hero"));
+}
+</script>
+</body>
+</html>
