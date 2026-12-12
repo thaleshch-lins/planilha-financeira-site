@@ -7,15 +7,31 @@
 <meta name="claude:search" content="Página de vendas de uma planilha financeira para Excel e Google Planilhas que vem com um desafio de 21 dias em PDF. Mostra prints reais da planilha, uma demonstração interativa de Entrou, Saiu e Sobrou, perguntas frequentes e a oferta com garantia de 7 dias. Landing page de infoproduto, estilo página de vendas.">
 <meta name="description" content="Planilha financeira para quem não sabe mexer em Excel, com um desafio de 21 dias que transforma o controle em hábito. Pagamento único.">
 <meta name="theme-color" content="#0A2219">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2219'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%236FE6A4'%3E21%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Planilha Financeira + Desafio 21 Dias">
+<meta property="og:description" content="Quanto entrou, quanto saiu, quanto sobrou? Planilha para quem não sabe Excel + desafio de 21 dias em PDF. Pagamento único.">
+<meta property="og:image" content="https://thaleshch-lins.github.io/planilha-financeira-site/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://thaleshch-lins.github.io/planilha-financeira-site/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <!--
-  PIXEL DO META: cole aqui o código base do seu pixel (Gerenciador de Eventos > Configurar pixel > Instalar código manualmente).
-  O botão de compra já dispara fbq('track','InitiateCheckout') quando o pixel existe.
-  A compra (Purchase) é registrada pela Kiwify: cadastre o mesmo pixel em Produto > Configurações > Pixel.
+  PIXEL DO META: coloque só o número do pixel em CFG.pixel (no fim da página).
+  A página dispara PageView ao abrir e ViewContent quando a pessoa chega na oferta.
+  InitiateCheckout e Purchase são disparados pela Kiwify no checkout (cadastre o mesmo pixel no produto),
+  por isso não são disparados aqui: evita contar duas vezes.
 -->
 <style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/BarlowCondensed-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/BarlowCondensed-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/BarlowCondensed-900.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Inter-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Inter-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Inter-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Inter-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{color-scheme:light;--vd:#0A2219;--vd2:#123528;--cr:#F4EEE1;--cr2:#FBF8F1;--mt:#6FE6A4;--dr:#E6C274;--vm:#E2614A;--ink:#14231c;--mu:#56675e;--ln:#ddd4c2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -23,7 +39,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--cr2);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block;height:auto}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:.2px}
-h1{font-size:clamp(40px,5.6vw,64px);text-transform:uppercase}
+h1{font-size:clamp(40px,4.6vw,60px);text-transform:uppercase}
 h2{font-size:clamp(34px,5vw,52px);text-transform:uppercase}
 h3{font-size:24px}
 p{margin:0}
@@ -47,17 +63,23 @@ a{color:inherit}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--dr);outline-offset:3px}
 .btn.big{width:100%;font-size:20px;min-height:64px}
 .micro{font-size:14px;color:var(--mu);margin-top:12px}
-.dark .micro{color:#a9bbb1}
+.dark .micro,.hero .micro{color:#a9bbb1}
 
 /* hero */
 .hero{background:var(--vd);color:var(--cr);padding:clamp(36px,6vw,72px) max(5vw,18px);overflow:hidden}
-.hero-g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero-t{padding-bottom:0}
 .hero h1{color:var(--cr)}
-.hero .lead{color:#cbd6cf;margin-top:18px}
+.hero .lead{color:#cbd6cf;margin:18px 0 22px}
+.hero .chips{margin:20px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
 .chips span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--vd2);color:#dfe8e2;border:1px solid #24503f}
 .price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.anchor{font-size:14px;font-weight:600;color:var(--vd);background:#e3f8eb;border-radius:10px;padding:8px 12px;margin:-4px 0 16px;text-align:center}
+.steps{list-style:none;counter-reset:st;padding:0;margin:20px 0 0;display:grid;gap:8px;border-top:1px solid var(--ln);padding-top:16px}
+.steps li{counter-increment:st;font-size:14.5px;color:var(--mu);padding-left:30px;position:relative}
+.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--vd);color:var(--mt);font:800 13px/21px Inter,sans-serif;text-align:center}
+.steps b{color:var(--ink)}
 .price{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--mt)}
 .price small{font-size:28px;margin-right:4px}
 .price-note{color:#cbd6cf;font-size:15px;line-height:1.35}
@@ -113,15 +135,15 @@ a{color:inherit}
 .add{margin-top:12px;width:100%;min-height:48px;border-radius:10px;border:0;background:var(--vd);color:var(--mt);font:700 16px Inter,sans-serif;cursor:pointer}
 .items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;max-height:220px;overflow:auto}
 .items li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;background:var(--cr2);border-radius:8px;font-size:15px}
-.items button{border:0;background:none;color:var(--vm);font:700 14px Inter,sans-serif;cursor:pointer;min-height:36px;padding:0 8px}
-.reset{margin-top:10px;background:none;border:0;color:var(--mu);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
+.items button{border:0;background:none;color:#b3261e;font:700 14px Inter,sans-serif;cursor:pointer;min-height:44px;min-width:64px;padding:0 10px}
+.reset{margin-top:10px;background:none;border:0;color:var(--mu);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .card{border-radius:14px;padding:14px 12px;color:var(--vd)}
 .card span{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px}
 .card b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.05;margin-top:4px;overflow-wrap:anywhere}
 .c1{background:var(--mt)}.c2{background:var(--vm)}.c3{background:var(--dr)}
 .verdict{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:700;font-size:15px}
-.ok{background:#d9f2e3;color:#1e7b4a}.no{background:#fce4e0;color:#b3261e}
+.ok{background:#d9f2e3;color:#17663c}.no{background:#fce4e0;color:#b3261e}
 .cats{margin-top:16px;display:grid;gap:8px}
 .cat{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
 .cat .t{height:14px;background:#efe8da;border-radius:7px;overflow:hidden}
@@ -155,10 +177,12 @@ a{color:inherit}
 .cmp th{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:800;color:var(--vd);background:var(--cr)}
 .cmp th:last-child,.cmp td:last-child{background:#e3f8eb}
 .cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600}
+.cmp tbody th{font-family:Inter,sans-serif;font-size:15px;color:var(--ink);background:#fff}
 .y,.n,.m{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:middle}
 .y{background:var(--mt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%230A2219' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .n{background:#f3d3cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='%23B3261E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .m{background:#efe8da;color:var(--mu);font-weight:700;line-height:26px;font-size:15px;width:auto;padding:0 10px;border-radius:99px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cmp-note{font-size:13.5px;color:var(--mu);margin-top:10px}
 
 /* oferta */
@@ -197,7 +221,7 @@ details p{padding:0 18px 18px;color:#33443b}
 /* rodapé */
 footer{background:#061510;color:#9fb3a8;font-size:14px;padding:44px max(5vw,18px) 110px}
 footer .wrap{display:grid;gap:14px}
-footer a{color:#cfe0d6}
+footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
 .legal{font-size:13px;line-height:1.55;color:#7f978a;max-width:90ch}
 
 /* barra fixa no celular */
@@ -217,8 +241,8 @@ footer a{color:#cfe0d6}
 @media (max-width:900px){
   .hero-g{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .hero-t{display:contents}
-  .hero .kick{order:1}.hero h1{order:2}.hero .lead{order:3}.devices{order:4;margin:44px 8px 30px 20px}
-  .hero .chips{order:5;margin-top:0}.hero .price-row{order:6}.hero .btn{order:7}.hero .micro{order:8}
+  .hero .kick{order:1}.hero h1{order:2}.hero .lead{order:3;margin-bottom:20px}.hero .price-row{order:4}.hero .btn{order:5}.hero .micro{order:6}
+  .devices{order:7;margin:40px 8px 26px 20px}.hero .chips{order:8;margin:0}
   .chips span{font-size:13.5px}
 }
 @media (max-width:600px){
@@ -241,13 +265,13 @@ footer a{color:#cfe0d6}
       <div class="kick" style="color:var(--dr)">Planilha financeira + Desafio 21 dias</div>
       <h1>Fim do mês. Quanto entrou, quanto saiu, quanto sobrou?</h1>
       <p class="lead">Se você não sabe responder, o problema raramente é o salário. É o dinheiro espalhado. Esta planilha junta tudo num lugar só, e o desafio de 21 dias te diz o que lançar a cada dia até virar hábito.</p>
-      <div class="chips"><span>Feita para quem não sabe Excel</span><span>Excel e Google Planilhas</span><span>Computador e celular</span><span>Sem mensalidade</span></div>
       <div class="price-row">
         <div class="price"><small>R$</small><span class="js-price">27</span></div>
         <div class="price-note">pagamento único<br>planilha + desafio em PDF</div>
       </div>
       <a class="btn big js-buy" href="#oferta">Quero organizar meu dinheiro</a>
       <p class="micro">Garantia de 7 dias. Se não gostar, você pede o dinheiro de volta.</p>
+      <div class="chips"><span>Feita para quem não sabe Excel</span><span>Excel e Google Planilhas</span><span>Computador e celular</span><span>Sem mensalidade</span></div>
     </div>
     <div class="devices" aria-label="A planilha aberta no computador e o desafio no celular">
       <div class="tag-demo">Valores de demonstração</div>
@@ -367,13 +391,13 @@ footer a{color:#cfe0d6}
     <h2>O que cada caminho te entrega</h2>
     <div class="cmp">
       <table>
-        <thead><tr><th></th><th>Planilha comum</th><th>App de finanças</th><th>Planilha + Desafio</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Planilha comum</th><th scope="col">App de finanças</th><th scope="col">Planilha + Desafio</th></tr></thead>
         <tbody>
-          <tr><td>Pagamento único, sem mensalidade</td><td><i class="y" aria-label="sim"></i></td><td><span class="m">varia</span></td><td><i class="y" aria-label="sim"></i></td></tr>
-          <tr><td>Não precisa conectar sua conta do banco</td><td><i class="y" aria-label="sim"></i></td><td><i class="n" aria-label="não"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
-          <tr><td>Seus dados ficam com você</td><td><i class="y" aria-label="sim"></i></td><td><i class="n" aria-label="não"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
-          <tr><td>Feita para quem não sabe Excel</td><td><span class="m">varia</span></td><td><i class="y" aria-label="sim"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
-          <tr><td>Passo a passo diário para criar o hábito</td><td><i class="n" aria-label="não"></i></td><td><i class="n" aria-label="não"></i></td><td><i class="y" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Pagamento único, sem mensalidade</th><td><i class="y" role="img" aria-label="sim"></i></td><td><span class="m">varia</span></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Não precisa conectar sua conta do banco</th><td><i class="y" role="img" aria-label="sim"></i></td><td><i class="n" role="img" aria-label="não"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Seus dados ficam com você</th><td><i class="y" role="img" aria-label="sim"></i></td><td><i class="n" role="img" aria-label="não"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Feita para quem não sabe Excel</th><td><span class="m">varia</span></td><td><i class="y" role="img" aria-label="sim"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Passo a passo diário para criar o hábito</th><td><i class="n" role="img" aria-label="não"></i></td><td><i class="n" role="img" aria-label="não"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
         </tbody>
       </table>
     </div>
@@ -402,8 +426,14 @@ footer a{color:#cfe0d6}
         <div class="price"><small>R$</small><span class="js-price">27</span></div>
         <div class="price-note">pagamento único<br>acesso imediato no e-mail</div>
       </div>
+      <p class="anchor">Dá R$ 1,29 por dia de desafio, e a planilha continua sua depois</p>
       <a class="btn big js-buy" href="#oferta" id="buy-main">Quero a planilha + desafio</a>
       <div class="pay"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>Compra segura pela Kiwify</span></div>
+      <ol class="steps" aria-label="O que acontece depois da compra">
+        <li><b>Você paga</b> no Pix, cartão ou boleto.</li>
+        <li><b>O acesso chega no seu e-mail</b> assim que o pagamento é aprovado.</li>
+        <li><b>Abra a aba COMECE AQUI</b> e faça a tarefa do dia 1.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -457,6 +487,7 @@ const CFG = {
   suporte: "",                     // e-mail de suporte
   cnpj: "",                        // ex.: Nome Empresarial · CNPJ 00.000.000/0001-00
   privacidade: "", termos: "",     // links das páginas de política e termos
+  pixel: "",                       // só o número do pixel do Meta, ex.: "123456789012345"
   virada: "2027-01-01T00:00:00-03:00" // contagem real para o 1º dia do ano (horário de Brasília). Não reinicia.
 };
 
@@ -480,8 +511,21 @@ function checkoutUrl() {
 }
 document.querySelectorAll(".js-buy").forEach(a => {
   a.href = CFG.checkout ? checkoutUrl() : "#oferta";
-  a.addEventListener("click", () => { if (CFG.checkout && window.fbq) fbq("track", "InitiateCheckout", { value: Number(CFG.preco), currency: "BRL" }); });
 });
+
+/* pixel do Meta: PageView ao abrir, ViewContent uma vez quando o botão da oferta aparece.
+   InitiateCheckout e Purchase ficam com a Kiwify, que tem o mesmo pixel no checkout. */
+if (/^\d{10,20}$/.test(CFG.pixel)) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", CFG.pixel);
+  fbq("track", "PageView");
+  const vc = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    fbq("track", "ViewContent", { content_name: "Planilha Financeira + Desafio 21 Dias", value: Number(CFG.preco), currency: "BRL" });
+    vc.disconnect();
+  }, { threshold: .5 });
+  vc.observe($("#buy-main"));
+}
 
 /* veja por dentro */
 const abas = [
@@ -496,7 +540,7 @@ let tab = 0;
 function drawTab() {
   $("#tabs").innerHTML = abas.map((a, i) => `<button type="button" role="tab" id="tab-${i}" aria-selected="${i === tab}">${esc(a.k)}</button>`).join("");
   const a = abas[tab];
-  $("#view").innerHTML = `<div class="shot"><img src="img/${a.img}" width="${a.w}" height="${a.h}" alt="Aba ${esc(a.k)} da planilha"></div>
+  $("#view").innerHTML = `<div class="shot"><img loading="lazy" decoding="async" src="img/${a.img}" width="${a.w}" height="${a.h}" alt="Aba ${esc(a.k)} da planilha"></div>
     <div><h3>${esc(a.t)}</h3><p>${esc(a.p)}</p><ul class="ticks">${a.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = Number(b.id.split("-")[1]); drawTab(); $("#tab-" + tab).focus(); });
