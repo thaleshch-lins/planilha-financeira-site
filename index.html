@@ -96,14 +96,8 @@ a{color:inherit}
 .xlist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
 .xlist li{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px 14px 50px;position:relative;font-weight:500}
 .xlist li::before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--vm) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.spread{background:var(--vd);color:var(--cr);border-radius:20px;padding:clamp(24px,4vw,40px)}
-.spread h3{font-size:clamp(30px,4vw,40px);color:var(--cr);text-transform:uppercase}
-.spread p{color:#cbd6cf;margin-top:14px}
-.scatter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 6px}
-.scatter div{background:var(--vd2);border:1px solid #24503f;border-radius:12px;padding:14px 12px;text-align:center}
-.scatter b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;color:var(--dr);line-height:1}
-.scatter span{font-size:14px;color:#cbd6cf}
-.turn{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin-top:22px;color:var(--mt)}
+.turn{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(24px,3vw,30px);line-height:1.1;margin-top:20px;color:var(--vd);max-width:24ch}
+.pain .xlist{margin-top:0;align-self:center}
 
 /* por que a planilha para */
 .quit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -184,6 +178,18 @@ a{color:inherit}
 .m{background:#efe8da;color:var(--mu);font-weight:700;line-height:26px;font-size:15px;width:auto;padding:0 10px;border-radius:99px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cmp-note{font-size:13.5px;color:var(--mu);margin-top:10px}
+@media (max-width:600px){
+  .cmp{overflow:visible}
+  .cmp table{min-width:0;border-radius:16px}
+  .cmp thead{display:none}
+  .cmp tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #eee6d6}
+  .cmp tbody tr:last-child{border-bottom:0}
+  .cmp tbody th{grid-column:1/-1;border-bottom:0;padding:14px 14px 4px;font-size:15.5px}
+  .cmp td{border-bottom:0;padding:8px 4px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;line-height:1.2}
+  .cmp td::before{content:attr(data-label);color:var(--mu);font-weight:600}
+  .cmp td:last-child{background:#e3f8eb}
+  .cmp td:last-child::before{color:var(--vd);font-weight:700}
+}
 
 /* oferta */
 .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -246,10 +252,14 @@ footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
   .chips span{font-size:13.5px}
 }
 @media (max-width:600px){
-  .scatter{grid-template-columns:minmax(0,1fr)}
   .guar{grid-template-columns:minmax(0,1fr);justify-items:start}
   .cat{grid-template-columns:96px minmax(0,1fr) 84px;font-size:13.5px}
-  .phone{left:-14px;width:34%}
+  .phone{display:none}
+  .devices{margin:32px 0 22px!important}
+  .laptop{padding:8px}
+  .laptop::after{display:none}
+  .laptop .scr{aspect-ratio:815/430}
+  .tag-demo{top:-26px;right:4px}
   .cards .card{padding:12px 8px}
 }
 @media (min-width:901px){.sticky{display:none}}
@@ -286,24 +296,14 @@ footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
     <div>
       <div class="kick">Isso parece familiar?</div>
       <h2>Você trabalha o mês inteiro e o dinheiro some</h2>
-      <ul class="xlist">
-        <li>O salário cai e, antes do dia 20, você já está fazendo conta para chegar ao fim do mês.</li>
-        <li>A fatura do cartão chega maior do que você lembrava de ter gastado.</li>
-        <li>Já pagou multa e juros por esquecer um boleto.</li>
-        <li>Os gastos pequenos (lanche, entrega, Pix rápido) somem da memória, mas não da conta.</li>
-        <li>Você já baixou uma planilha, preencheu por uma semana e largou.</li>
-      </ul>
-    </div>
-    <div class="spread">
-      <h3>O dinheiro não some. Ele fica espalhado.</h3>
-      <p>Cada pedaço do seu mês está num lugar diferente. Aí não tem como fechar a conta.</p>
-      <div class="scatter">
-        <div><b>Recibo</b><span>na bolsa</span></div>
-        <div><b>Boleto</b><span>no e-mail</span></div>
-        <div><b>Pix</b><span>no celular</span></div>
-      </div>
+      <p class="lead" style="margin-top:16px">O dinheiro não some. Ele fica espalhado: o recibo na bolsa, o boleto no e-mail, o Pix no celular. Aí não tem como fechar a conta.</p>
       <p class="turn">Quando tudo vai para um lugar só, a resposta aparece sozinha: entrou, saiu, sobrou.</p>
     </div>
+    <ul class="xlist">
+      <li>O salário cai e, antes do dia 20, você já está fazendo conta para chegar ao fim do mês.</li>
+      <li>A fatura do cartão chega maior do que você lembrava de ter gastado.</li>
+      <li>Os gastos pequenos (lanche, entrega, Pix rápido) somem da memória, mas não da conta.</li>
+    </ul>
   </div>
 </section>
 
@@ -393,11 +393,11 @@ footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
       <table>
         <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Planilha comum</th><th scope="col">App de finanças</th><th scope="col">Planilha + Desafio</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Pagamento único, sem mensalidade</th><td><i class="y" role="img" aria-label="sim"></i></td><td><span class="m">varia</span></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
-          <tr><th scope="row">Não precisa conectar sua conta do banco</th><td><i class="y" role="img" aria-label="sim"></i></td><td><i class="n" role="img" aria-label="não"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
-          <tr><th scope="row">Seus dados ficam com você</th><td><i class="y" role="img" aria-label="sim"></i></td><td><i class="n" role="img" aria-label="não"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
-          <tr><th scope="row">Feita para quem não sabe Excel</th><td><span class="m">varia</span></td><td><i class="y" role="img" aria-label="sim"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
-          <tr><th scope="row">Passo a passo diário para criar o hábito</th><td><i class="n" role="img" aria-label="não"></i></td><td><i class="n" role="img" aria-label="não"></i></td><td><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Pagamento único, sem mensalidade</th><td data-label="Planilha comum"><i class="y" role="img" aria-label="sim"></i></td><td data-label="App de finanças"><span class="m">varia</span></td><td data-label="Planilha + Desafio"><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Não precisa conectar sua conta do banco</th><td data-label="Planilha comum"><i class="y" role="img" aria-label="sim"></i></td><td data-label="App de finanças"><i class="n" role="img" aria-label="não"></i></td><td data-label="Planilha + Desafio"><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Seus dados ficam com você</th><td data-label="Planilha comum"><i class="y" role="img" aria-label="sim"></i></td><td data-label="App de finanças"><i class="n" role="img" aria-label="não"></i></td><td data-label="Planilha + Desafio"><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Feita para quem não sabe Excel</th><td data-label="Planilha comum"><span class="m">varia</span></td><td data-label="App de finanças"><i class="y" role="img" aria-label="sim"></i></td><td data-label="Planilha + Desafio"><i class="y" role="img" aria-label="sim"></i></td></tr>
+          <tr><th scope="row">Passo a passo diário para criar o hábito</th><td data-label="Planilha comum"><i class="n" role="img" aria-label="não"></i></td><td data-label="App de finanças"><i class="n" role="img" aria-label="não"></i></td><td data-label="Planilha + Desafio"><i class="y" role="img" aria-label="sim"></i></td></tr>
         </tbody>
       </table>
     </div>
@@ -410,7 +410,7 @@ footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
     <div>
       <div class="kick" style="color:var(--dr)" id="o-kick">Comece 2027 com as contas no lugar</div>
       <h2>Tudo o que você recebe</h2>
-      <p class="lead" style="margin-top:14px" id="o-lead">O desafio leva 21 dias. Quem começa agora termina perto da virada do ano, já com o hábito de lançar, e abre 2027 sabendo quanto entra, quanto sai e quanto sobra.</p>
+      <p class="lead" style="margin-top:14px" id="o-lead">O desafio leva 21 dias. Quem começa hoje entra em 2027 já com o hábito de lançar, sabendo quanto entra, quanto sai e quanto sobra.</p>
       <div class="count" id="count" aria-label="Contagem para o primeiro dia de 2027"></div>
       <p class="micro" id="count-note"></p>
     </div>
@@ -468,9 +468,9 @@ footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
 <footer>
   <div class="wrap">
     <div><b style="color:#dfe8e2">Planilha Financeira + Desafio 21 Dias</b></div>
-    <div id="contato">Suporte: <span id="sup">e-mail de suporte a definir</span></div>
-    <div><a href="#" id="l-priv">Política de privacidade</a> · <a href="#" id="l-termos">Termos de uso</a></div>
-    <p class="legal" id="cnpj">CNPJ a definir.</p>
+    <div id="contato">Suporte: <a href="mailto:organiza.financas1@gmail.com" id="sup">organiza.financas1@gmail.com</a></div>
+    <div><a href="privacidade.html" id="l-priv">Política de privacidade</a> · <a href="termos.html" id="l-termos">Termos de uso</a></div>
+    <p class="legal" id="cnpj" hidden></p>
     <p class="legal">Material educativo de organização financeira. Não é recomendação de investimento e não garante resultado financeiro: o que muda depende da situação de cada pessoa. Os valores nas imagens são de demonstração.</p>
     <p class="legal">Este site não faz parte do Facebook nem da Meta Platforms, Inc., e não é endossado por eles.</p>
   </div>
@@ -484,9 +484,9 @@ footer a{color:#cfe0d6;display:inline-block;padding:10px 0}
 const CFG = {
   checkout: "https://pay.kiwify.com.br/BSY1dr1", // link do checkout da Kiwify
   preco: "27",
-  suporte: "",                     // e-mail de suporte
+  suporte: "organiza.financas1@gmail.com", // e-mail de suporte
   cnpj: "",                        // ex.: Nome Empresarial · CNPJ 00.000.000/0001-00
-  privacidade: "", termos: "",     // links das páginas de política e termos
+  privacidade: "privacidade.html", termos: "termos.html", // páginas de política e termos
   pixel: "1160473046680897",       // só o número do pixel do Meta, ex.: "123456789012345"
   virada: "2027-01-01T00:00:00-03:00" // contagem real para o 1º dia do ano (horário de Brasília). Não reinicia.
 };
@@ -497,8 +497,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 
 /* preço, links e rodapé */
 document.querySelectorAll(".js-price").forEach(e => e.textContent = CFG.preco);
-if (CFG.suporte) $("#sup").textContent = CFG.suporte;
-if (CFG.cnpj) $("#cnpj").textContent = CFG.cnpj;
+if (CFG.suporte) { $("#sup").textContent = CFG.suporte; $("#sup").href = "mailto:" + CFG.suporte; }
+if (CFG.cnpj) { $("#cnpj").textContent = CFG.cnpj; $("#cnpj").hidden = false; }
 if (CFG.privacidade) $("#l-priv").href = CFG.privacidade;
 if (CFG.termos) $("#l-termos").href = CFG.termos;
 
@@ -623,6 +623,8 @@ function tick() {
   const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
   $("#count").innerHTML = [[d, d === 1 ? "dia" : "dias"], [h, "horas"], [m, "min"]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
   $("#count-note").textContent = "para o primeiro dia de 2027";
+  const fim = new Date(Date.now() + 20 * 864e5).toLocaleDateString("pt-BR", { day: "numeric", month: "long", timeZone: "America/Sao_Paulo" });
+  $("#o-lead").textContent = `O desafio leva 21 dias. Quem começa hoje termina em ${fim}, já com o hábito de lançar, e abre 2027 sabendo quanto entra, quanto sai e quanto sobra.`;
   $("#topmsg").innerHTML = `Faltam <b>${d} ${d === 1 ? "dia" : "dias"}</b> para 2027 · Pagamento único · Garantia de 7 dias`;
 }
 const timer = setInterval(tick, 30000); tick();
